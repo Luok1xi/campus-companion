@@ -1,0 +1,47 @@
+{
+  "project": "beikuang-companion",
+  "displayName": "北矿娘「小煤渣」",
+  "canonical": true,
+  "version": "0.2.0",
+  "consolidatedAt": "2026-10-22",
+  "projectRoot": "C:\\Users\\user\\Documents\\ChatGPT\\New project\\companion",
+  "boundaryDeclaration": "BOUNDARY.md",
+  "modules": "MODULES.md",
+  "changelog": "CHANGELOG.md",
+  "upstream": {
+    "repository": "https://github.com/Luok1xi/campus-companion",
+    "commit": "d5ca8d3feab76271049868ed5f56ce85ac45cadb",
+    "branch": "claude/nice-cerf-b24x36",
+    "metadata": "UPSTREAM.json",
+    "runtimeGeneration": "2026-10-07 + website bridge (bridgeVersion 29)"
+  },
+  "interfaces": {
+    "standaloneHttp": "http://127.0.0.1:17839",
+    "websiteBridgeBeikuang": "http://127.0.0.1:17862",
+    "websiteBridgeCodex": "http://127.0.0.1:17864",
+    "mcpTools": ["beikuang_status", "beikuang_identity", "beikuang_context", "beikuang_chat"]
+  },
+  "dataOwner": {
+    "phase": "P1",
+    "state": "live data still held by website runtime; not copied",
+    "paths": [
+      "C:\\Users\\user\\Documents\\GitHub\\luokixi\\campus\\.data\\companion",
+      "C:\\Users\\user\\Documents\\GitHub\\luokixi\\campus\\.data\\codex-companion"
+    ],
+    "migration": "P2 (stop services + backup + verify + switch)"
+  },
+  "frozenCopies": [
+    "C:\\Users\\user\\Documents\\GitHub\\luokixi\\campus\\companion",
+    "C:\\Users\\user\\Documents\\ChatGPT\\New project\\_archive\\companion-original-20261022-183427"
+  ],
+  "migrationPhases": {
+    "P1": "completed 2026-10-22",
+    "P2": "pending owner approval: website switches to call canonical service",
+    "P3": "pending: remove website vendored copy and duplicate copies"
+  },
+  "git": {
+    "initialized": true,
+    "firstCommit": "v0.2.0 consolidated",
+    "note": "node_modules/data/test-output excluded via .gitignore"
+  }
+}

@@ -1,0 +1,10 @@
+[
+  "LICENSE",
+  "scripts/connect_remote_mcp.sh",
+  "skills/paper2agent/paper2mcp/references/prompts/runtime-requirements.md",
+  "skills/paper2agent/paper2mcp/scripts/verify_mcp_server.py",
+  "skills/paper2agent/paper2mcp/scripts/verify_workflow.py",
+  "skills/paper2agent/paper2skill/scripts/paper_bundle.py",
+  "skills/paper2agent/paper2skill/scripts/pdf_to_skill.py",
+  "skills/paper2agent/paper2skill/scripts/reading_package.py"
+]
