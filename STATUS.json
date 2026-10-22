@@ -2,11 +2,12 @@
   "project": "beikuang-companion",
   "displayName": "北矿娘「小煤渣」",
   "canonical": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "consolidatedAt": "2026-10-22",
   "projectRoot": "C:\\Users\\user\\Documents\\ChatGPT\\New project\\companion",
   "boundaryDeclaration": "BOUNDARY.md",
   "modules": "MODULES.md",
+  "mcpAdapter": "tools\\beikuang-harness (migrated 2026-10-22)",
   "changelog": "CHANGELOG.md",
   "upstream": {
     "repository": "https://github.com/Luok1xi/campus-companion",

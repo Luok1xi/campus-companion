@@ -36,3 +36,4 @@ tools/qq-reader/napcat-*/
 tools/qq-reader/*.zip
 tools/wechat-reader/replica/
 tools/wechat-reader/upstream/
+.runtime/

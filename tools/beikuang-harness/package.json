@@ -1,0 +1,18 @@
+{
+  "name": "beikuang-harness-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "doctor": "node doctor.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.3.1",
+    "@modelcontextprotocol/client": "2.3.1",
+    "yaml": "2.9.1",
+    "zod": "4.3.6"
+  }
+}

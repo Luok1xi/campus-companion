@@ -33,3 +33,11 @@
 - P3：删除网站 vendored 副本与其余重复副本。
 - 本项目尚未初始化 git（建议随后 `git init` + 首次提交 + 打 `v0.2.0` tag）。
 - 根 `package.json` 版本已改为 0.2.0；`src/server.mjs` 健康接口自报 0.1.0（运行时版本字段后续统一）。
+
+## 0.2.1 — 2026-10-22 — 边界声明 v2 + MCP 适配器迁入
+
+- `BOUNDARY.md` 升级 v2：补全 5 类接口的鉴权/限额/幂等/失败语义、调用约束、冻结清单（含网站 vendor 快照）、数据归属、升级与违规处理、P2 验收与回滚点、Owner 签署区。
+- 迁移 DSH MCP 适配器到本项目 `tools/beikuang-harness`（原居旧工作室快照 `Codex\2026-10-06\ni-x20\...\tools\beikuang-harness`）；验证：doctor PASS、7 项测试通过、live-mcp-check PASS（只读，未发聊天/未写数据）。
+- DSH desktop profile `cordis.patch.yml` 的 MCP 启动路径/诊断路径改指本项目。
+- `.runtime/` 加入 `.gitignore`（MCP 诊断元数据）。
+- 本次为 patch：不改任何运行时接口（17839/17862/17864/bridgeVersion 29 不变）。
