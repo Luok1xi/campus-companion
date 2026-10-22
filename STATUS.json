@@ -2,7 +2,7 @@
   "project": "beikuang-companion",
   "displayName": "北矿娘「小煤渣」",
   "canonical": true,
-  "version": "0.2.1",
+  "version": "0.2.2",
   "consolidatedAt": "2026-10-22",
   "projectRoot": "C:\\Users\\user\\Documents\\ChatGPT\\New project\\companion",
   "boundaryDeclaration": "BOUNDARY.md",
@@ -20,7 +20,12 @@
     "standaloneHttp": "http://127.0.0.1:17839",
     "websiteBridgeBeikuang": "http://127.0.0.1:17862",
     "websiteBridgeCodex": "http://127.0.0.1:17864",
-    "mcpTools": ["beikuang_status", "beikuang_identity", "beikuang_context", "beikuang_chat"]
+    "mcpTools": [
+      "beikuang_status",
+      "beikuang_identity",
+      "beikuang_context",
+      "beikuang_chat"
+    ]
   },
   "dataOwner": {
     "phase": "P1",
@@ -43,6 +48,11 @@
   "git": {
     "initialized": true,
     "firstCommit": "v0.2.0 consolidated",
-    "note": "node_modules/data/test-output excluded via .gitignore"
+    "note": "node_modules/data/test-output excluded via .gitignore",
+    "head": "v0.2.2",
+    "remote": "https://github.com/Luok1xi/campus-companion.git",
+    "publishBranch": "consolidated-20261022",
+    "mainlineNote": "main remains upstream line; merge of consolidated branch into main pending Owner",
+    "remotePush": "branch consolidated-20261022 + tags v0.2.0/v0.2.1/v0.2.2 pushed 2026-10-22"
   }
 }
