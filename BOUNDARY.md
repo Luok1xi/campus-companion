@@ -43,6 +43,14 @@
 | `UPSTREAM.json` 记录的上游快照 | 仅溯源；不作开发入口 |
 | DSH 旧 studio 快照里的 `beikuang-harness` | **已迁移**到本项目 `tools\beikuang-harness`（2026-10-22）；DSH patch 只引用新位置 |
 
+## 3.1 GitHub 发布
+
+- 远端：`https://github.com/Luok1xi/campus-companion`
+- **发布分支**：`consolidated-20261022`（2026-10-22 起；含本项目完整历史与 tags `v0.2.0`、`v0.2.1`、`v0.2.2`）
+- `main` 保持上游线不动；是否把 consolidated 分支合并进 `main` 由 Owner 决定（可走 PR）。
+- 禁止 force push / 覆盖 `main`；网站内冻结副本 `luokixi\campus\companion` 不推送。
+- 其他 AI 升级按 `UPGRADE.md`：`git pull --ff-only origin consolidated-20261022` → `npm install` → `npm test`。
+
 ## 4. 数据与凭据归属
 
 - 记忆/聊天数据库、`.env`、模型密钥、bridge token、登录凭据：**只存本机私有位置**，不上传仓库/公开 GitHub、不复制到其他项目、不写入对话。

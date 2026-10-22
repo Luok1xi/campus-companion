@@ -41,3 +41,9 @@
 - DSH desktop profile `cordis.patch.yml` 的 MCP 启动路径/诊断路径改指本项目。
 - `.runtime/` 加入 `.gitignore`（MCP 诊断元数据）。
 - 本次为 patch：不改任何运行时接口（17839/17862/17864/bridgeVersion 29 不变）。
+## 0.2.2 — 2026-10-22 — GitHub 发布 + 其他 AI 升级入口
+
+- 新增 `UPGRADE.md`：给其他 AI 的标准升级流程（读 BOUNDARY/AGENTS/MODULES/CHANGELOG/STATUS → ff-only 拉取 `consolidated-20261022` → `npm test` 302 基线）。
+- 发布到 GitHub：`Luok1xi/campus-companion` 新分支 `consolidated-20261022` + tags `v0.2.0`/`v0.2.1`/`v0.2.2`；`main` 保持上游线不动（合并 main 由 Owner 决定）。
+- `BOUNDARY.md` 增加 §3.1 GitHub 发布规则（禁止 force push/覆盖 main）。
+- 本次只加管理文档，不改运行代码与接口。
