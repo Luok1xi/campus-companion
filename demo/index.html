@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>campus-companion · 确定性 EDF 排程与预算账本演示</title>
+<style>
+  :root { --bg:#f5f7f6; --card:#ffffff; --line:#d8e1dd; --ink:#1c2925; --muted:#5e716a; --pine:#1a5245; --amber:#b45309; --red:#b91c1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; font-size:14px; }
+  header { padding:14px 22px; background:var(--pine); color:#fff; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  .wrap { max-width:1180px; margin:18px auto; padding:0 16px; display:grid; grid-template-columns:1.25fr 1fr; gap:16px; }
+  @media(max-width:860px){ .wrap{ grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:14px; }
+  h3 { margin:0 0 12px; font-size:14px; color:var(--pine); }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  input, select, button { padding:7px 10px; border:1px solid var(--line); border-radius:6px; font-size:13px; background:#fff; }
+  button.primary { background:var(--pine); color:#fff; border-color:var(--pine); cursor:pointer; font-weight:600; }
+  button.sec { cursor:pointer; }
+  .day { border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin-bottom:8px; background:#fbfdfc; }
+  .slot { display:inline-block; padding:3px 8px; margin:3px 4px 0 0; border-radius:5px; font-size:12px; }
+  .slot.fixed { background:#e6ecea; color:#475a53; }
+  .slot.study { background:#dff2ec; color:#134e40; font-weight:600; }
+  .warn-box { padding:10px 12px; border-radius:8px; background:#fef3c7; border:1px solid #f59e0b; color:#92400e; font-size:13px; margin-top:10px; }
+  .ok-box { padding:10px 12px; border-radius:8px; background:#dcfce7; border:1px solid #4ade80; color:#166534; font-size:13px; margin-top:10px; }
+  .meter { height:12px; background:#e5ebe8; border-radius:999px; overflow:hidden; margin:8px 0; display:flex; }
+  .meter-used { background:#1a5245; height:100%; }
+  .meter-res { background:#f59e0b; height:100%; }
+  .q-item { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--line); font-size:12.5px; }
+</style>
+</head>
+<body>
+<header>
+  <div><b>campus-companion</b> <span style="opacity:.82;font-size:12.5px;margin-left:8px;">确定性 EDF 排程 · 保守预留预算账本 · 浏览器静态演示</span></div>
+  <div style="font-size:12px;opacity:.9;">算法在浏览器本地实时运行，无需模型密钥</div>
+</header>
+
+<div class="wrap">
+  <div>
+    <div class="card">
+      <h3>1. 确定性 EDF 任务排程（截止期优先 + 诚实暴露超载）</h3>
+      <div class="bar">
+        <input id="tName" placeholder="任务名称（如：概率论习题）" style="flex:1;min-width:140px;">
+        <input id="tMin" type="number" value="180" min="30" max="600" step="30" style="width:92px;" title="剩余分钟">
+        <select id="tDue">
+          <option value="1">第 1 天截止</option>
+          <option value="2" selected>第 2 天截止</option>
+          <option value="3">第 3 天截止</option>
+        </select>
+        <button class="primary" id="addTaskBtn">加入任务</button>
+        <button class="sec" id="restBtn">切换：今天想休息</button>
+      </div>
+      <div id="planDays"></div>
+      <div id="overflowBox"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <h3>2. 先预留、后按实结算的模型预算账本（月上限 ¥200）</h3>
+      <div style="display:flex;justify-content:space-between;font-size:13px;">
+        <span>已结算：<b id="bUsed">¥18.40</b></span>
+        <span>在途/异常保守预留：<b id="bRes" style="color:var(--amber)">¥0.00</b></span>
+        <span>剩余可用：<b id="bLeft" style="color:var(--pine)">¥181.60</b></span>
+      </div>
+      <div class="meter">
+        <div class="meter-used" id="mUsed" style="width:9%"></div>
+        <div class="meter-res" id="mRes" style="width:0%"></div>
+      </div>
+      <div class="bar" style="margin-top:10px;">
+        <button class="primary" id="callOkBtn">模拟正常调用（预留 ¥1.20 → 实结 ¥0.38）</button>
+        <button class="sec" id="callFailBtn">模拟缺回执失败（保留保守预留 ¥1.20）</button>
+      </div>
+      <div id="ledgerLog" style="font-family:Consolas,monospace;font-size:11.5px;color:var(--muted);line-height:1.55;"></div>
+    </div>
+
+    <div class="card">
+      <h3>3. 持久提醒状态机队列（防断网重复补发）</h3>
+      <div class="q-item"><span>09:30 高数复习块提醒</span><b style="color:#166534;">已发送 (sent)</b></div>
+      <div class="q-item"><span>昨日 21:00 未送达旧提醒</span><b style="color:var(--amber);">已过期并合并 (merged)</b></div>
+      <div class="q-item"><span>23:10 主动聊天意向</span><b style="color:var(--muted);">免打扰挂起 (22:30–07:00)</b></div>
+      <div class="q-item"><span>飞书延迟 >2h 的“今天休息”</span><b style="color:var(--red);">自动拒收 (stale)</b></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let restToday = false;
+const tasks = [
+  { name: "高等数学作业", remain: 180, dueDay: 1 },
+  { name: "单片机实验报告", remain: 240, dueDay: 2 },
+  { name: "英语六级模考", remain: 180, dueDay: 3 }
+];
+const dayCap = [
+  { day: 1, label: "今天 (周四)", fixed: ["08:00-09:40 工程力学", "14:00-15:40 大学物理"], maxStudy: 240 },
+  { day: 2, label: "明天 (周五)", fixed: ["10:00-11:40 线性代数"], maxStudy: 270 },
+  { day: 3, label: "后天 (周六)", fixed: ["固定休息与用餐"], maxStudy: 300 }
+];
+let used = 18.40, reserved = 0.00;
+const LIMIT = 200;
+
+function renderPlan() {
+  const sorted = [...tasks].sort((a, b) => a.dueDay - b.dueDay).map(t => ({ ...t }));
+  const html = [];
+  for (const d of dayCap) {
+    let cap = (d.day === 1 && restToday) ? 0 : d.maxStudy;
+    const assigned = [];
+    for (const t of sorted) {
+      if (t.remain <= 0 || d.day > t.dueDay || cap <= 0) continue;
+      const chunk = Math.min(t.remain, cap, 90);
+      t.remain -= chunk; cap -= chunk;
+      assigned.push(`${t.name} ${chunk}min`);
+      if (t.remain > 0 && cap >= 60) {
+        const chunk2 = Math.min(t.remain, cap, 90);
+        t.remain -= chunk2; cap -= chunk2;
+        assigned.push(`${t.name} ${chunk2}min`);
+      }
+    }
+    html.push(`<div class="day">
+      <div><b>${d.label}</b> ${d.day===1 && restToday ? '<span style="color:var(--amber);font-size:12px;">（已启用休息顺延）</span>' : `<span style="color:var(--muted);font-size:12px;">可用上限 ${d.maxStudy} 分钟</span>`}</div>
+      <div>${d.fixed.map(f=>`<span class="slot fixed">固定: ${f}</span>`).join("")}${assigned.map(s=>`<span class="slot study">排程: ${s}</span>`).join("") || '<span class="slot fixed">无弹性学习块</span>'}</div>
+    </div>`);
+  }
+  document.getElementById("planDays").innerHTML = html.join("");
+  const unscheduled = sorted.filter(t => t.remain > 0);
+  const box = document.getElementById("overflowBox");
+  if (unscheduled.length) {
+    box.className = "warn-box";
+    box.innerHTML = `<b>明确暴露未排入工时（不编造假日程）：</b>` + unscheduled.map(t => `「${t.name}」尚余 <b>${t.remain} 分钟</b>超出截止日容量`).join("；");
+  } else {
+    box.className = "ok-box";
+    box.textContent = "全部任务均已在截止日期前按 EDF 规则排入可用时段。";
+  }
+}
+
+function renderBudget(msg) {
+  const left = Math.max(0, LIMIT - used - reserved);
+  document.getElementById("bUsed").textContent = "¥" + used.toFixed(2);
+  document.getElementById("bRes").textContent = "¥" + reserved.toFixed(2);
+  document.getElementById("bLeft").textContent = "¥" + left.toFixed(2);
+  document.getElementById("mUsed").style.width = (used / LIMIT * 100) + "%";
+  document.getElementById("mRes").style.width = (reserved / LIMIT * 100) + "%";
+  if (msg) document.getElementById("ledgerLog").innerHTML = `<div>${msg}</div>` + document.getElementById("ledgerLog").innerHTML;
+}
+
+document.getElementById("addTaskBtn").onclick = () => {
+  const name = document.getElementById("tName").value.trim() || "新增复习任务";
+  const remain = Math.max(30, +document.getElementById("tMin").value || 90);
+  const dueDay = +document.getElementById("tDue").value;
+  tasks.push({ name, remain, dueDay });
+  document.getElementById("tName").value = "";
+  renderPlan();
+};
+document.getElementById("restBtn").onclick = () => { restToday = !restToday; renderPlan(); };
+document.getElementById("callOkBtn").onclick = () => {
+  if (used + reserved + 1.2 > LIMIT) return alert("月预算不足，拦截新推理请求！");
+  used += 0.38; renderBudget("[SETTLED] 预留 ¥1.20 → 收到用量回执 → 按实结算 ¥0.38，释放余量 ¥0.82");
+};
+document.getElementById("callFailBtn").onclick = () => {
+  if (used + reserved + 1.2 > LIMIT) return alert("月预算不足，拦截新推理请求！");
+  reserved += 1.20; renderBudget("[CONSERVATIVE HOLD] 请求中断且无完整回执 → 保留保守预留 ¥1.20，不假设免费");
+};
+renderPlan(); renderBudget("[INIT] 账本就绪，默认月上限 ¥200（学习子上限 ¥10 包含在内）。");
+</script>
+</body>
+</html>
